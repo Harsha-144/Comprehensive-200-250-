@@ -1,0 +1,2673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprehensive(200-250)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+    .question-box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .options label {
+      display: block;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .options input {
+      margin-right: 10px;
+    }
+    .submit-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 20px 0;
+      font-size: 16px;
+    }
+    .submit-btn:hover {
+      background: #1e7e34;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .correct { color: green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Comprehensive(200-250)</h1>
+    <div id="quiz"></div>
+    <button class="submit-btn" onclick="checkAll()">Submit Answers</button>
+    <div id="summary" class="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+ {
+    "qNo": 1,
+    "q": "How many ways are available to solve the state-space search?",
+    "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 2,
+    "q": "IaaS offers an isolated environment to individual customers through?",
+    "options": [
+        "hypervisor",
+        "virtual machine sprawl",
+        "security vulnerabilities",
+        "renting"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 3,
+    "q": "Identify the correct statements is/are with respect to MATLAB:\n  i. Matlab is used for model planning\n  ii. Matlab is not used for model building\n  iii. Matlab is used for commercial purposes\n  iv. Matlab is an open-source tool",
+    "options": [
+        "ii and iii",
+        "i and iii",
+        "i and iv",
+        "iii and iv"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 4,
+    "q": "Identify the true statement in logistic regression.",
+    "options": [
+        "It's a type of regression algorithm",
+        "Dependent and independent variables can take any type of value",
+        "Dependent variable should be categorical while independent variable should be numerical",
+        "Both the variables should be categorical"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 5,
+    "q": "IEEE 830-1993 is a recommended standard for",
+    "options": [
+        "Software Requirement Specification",
+        "Software design",
+        "Testing",
+        "Both A and B"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 6,
+    "q": "If the page size increases, the internal fragmentation is",
+    "options": [
+        "Decreases",
+        "Increases",
+        "Remains constant",
+        "Increases and then decreases"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 7,
+    "q": "If a NFA contains n states then its DFA can have maximum of number of states",
+    "options": [
+        "2^n",
+        "n",
+        "2n",
+        "A"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 8,
+    "q": "If a processor clock is rated as 1250 million cycles per second, then its clock period is",
+    "options": [
+        "1.9 x 10^-10 sec",
+        "1.6 x 10^-9 sec",
+        "1.25 x 10^-10 sec",
+        "8 x 10^-10 sec"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 9,
+    "q": "If a system is 64-bit machine, then the length of each word will be",
+    "options": [
+        "4 bytes",
+        "8 bytes",
+        "16 bytes",
+        "64 bytes"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 10,
+    "q": "If attribute A determines both attributes B and C, then it is also true that",
+    "options": [
+        "A -> B",
+        "B -> A",
+        "C -> A",
+        "B,C -> A"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 11,
+    "q": "If attributes A and B determine attribute C, then it is also true that",
+    "options": [
+        "A -> C",
+        "B -> C",
+        "A,B is a composite determinant",
+        "C is a determinant"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 12,
+    "q": "If M1 machine recognizing L with n states, then M2 recognizing L... constructed Using Thompson construction will have ------------- states.",
+    "options": [
+        "n",
+        "n+1",
+        "n+2",
+        "n-1"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 13,
+    "q": "If T is a foreign key of the relation R then",
+    "options": [
+        "The tuple of R has distinct values for T",
+        "T cannot have a null value for the tuples in R",
+        "T is the key for some other relation",
+        "T is a Primary key for R"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 14,
+    "q": "If the number of conditions in a decision table is n, the maximum number of rules columns possible is",
+    "options": [
+        "n",
+        "2n",
+        "2^n",
+        "log2 n"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 15,
+    "q": "If there exist a polynomial time reduction for a given problem then it belongs to",
+    "options": [
+        "NP",
+        "P",
+        "NP-Complete",
+        "NP-Hard"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 16,
+    "q": "If we want to retain all duplicates, we must write ______ in place of union.",
+    "options": [
+        "Union all",
+        "Union some",
+        "Intersect all",
+        "Intersect some"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 17,
+    "q": "If you have a variable say credit card transactions in which you want to find the outlier values. Which of the following plots would be appropriate?",
+    "options": [
+        "Box Plot",
+        "Scatter Plot",
+        "Bar Graph",
+        "Rug Plot"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 18,
+    "q": "If you have removed repeated groups of values from a relation and also removed the partial key dependencies, then we would say that the given relation is in",
+    "options": [
+        "1NF",
+        "2NF",
+        "3NF",
+        "BCNF"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 19,
+    "q": "If fn is asymptotically smaller than gn, then",
+    "options": [
+        "fn = O(gn)",
+        "fn > gn",
+        "fn < gn",
+        "fn = o(gn)"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 20,
+    "q": "n training model has only input parameter values.",
+    "options": [
+        "supervised learning",
+        "unsupervised learning",
+        "reinforcement learning",
+        "None of these"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 21,
+    "q": "In Advanced Encryption Standard, for a 128-bit plain text as input, bits are encrypted in one iteration.",
+    "options": [
+        "64",
+        "56",
+        "16",
+        "128"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 22,
+    "q": "In Data Encryption Standard, for a 64-bit plain text as input, bits are encrypted in one round.",
+    "options": [
+        "32",
+        "64",
+        "56",
+        "28"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 23,
+    "q": "In Elliptic Curve Cryptography the public key is a point on the curve, while the private key is an",
+    "options": [
+        "Fraction",
+        "Non-integer",
+        "Integer",
+        "Point on the curve"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 24,
+    "q": "In Pretty Good Privacy PGP encryption, the time at which the signature was made is referred to as",
+    "options": [
+        "Timer",
+        "Timestamp",
+        "Counter",
+        "Stamp"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 25,
+    "q": "In Secure Hash Algorithm SHA-1, each round requires only bitwise Boolean operation with registers",
+    "options": [
+        "32-bit",
+        "1-bit",
+        "8-bit",
+        "16-bit"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 26,
+    "q": "In Secure Hash Algorithm SHA-1, the compression function consists of rounds.",
+    "options": [
+        "4",
+        "20",
+        "80",
+        "40"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 27,
+    "q": "In Secure Sockets Layer SSL, the defines a shared secret key that is used for conventional encryption of SSL payloads.",
+    "options": [
+        "TCP",
+        "IP",
+        "HTTP",
+        "Handshake Protocol"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 28,
+    "q": "In HMM model, additional variables are added.",
+    "options": [
+        "Temporal",
+        "Reality",
+        "Probability",
+        "Structured"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 29,
+    "q": "In mapping, the data can be mapped anywhere in the Cache Memory.",
+    "options": [
+        "Associative",
+        "Direct",
+        "Set Associative",
+        "Indirect"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 30,
+    "q": "In , the padding can be any amount that results in a total that is a multiple of the ciphers block length, up to a maximum of 255 bytes.",
+    "options": [
+        "Secure Sockets Layer SSL",
+        "Transport Layer Security TLS",
+        "Hypertext Transfer Protocol HTTP",
+        "Hypertext Transfer Protocol Secure HTTPS"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 31,
+    "q": "In a box plot what does the lower end of the box indicate?",
+    "options": [
+        "The 50th percentile, or median",
+        "The 75th percentile",
+        "The 10th percentile",
+        "The 25th percentile"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 32,
+    "q": "In a circularly linked list organization, insertion of a record involves the modification of",
+    "options": [
+        "no pointer",
+        "1 pointer",
+        "2 pointers",
+        "3 pointers"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 33,
+    "q": "In a MapReduce programming model, the number of mapper for word counting of a document with five paragraphs is",
+    "options": [
+        "3",
+        "5",
+        "depends on the data segment",
+        "2"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 34,
+    "q": "In a MapReduce programming model, which one of the following is not part of the MapReduce model?",
+    "options": [
+        "Mapping",
+        "Sorting",
+        "Reducing",
+        "Merging"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 35,
+    "q": "In a memory-mapped IO system, which of the following will not be there?",
+    "options": [
+        "LDA",
+        "ADD",
+        "OUT",
+        "IN"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 36,
+    "q": "In a satisfiability problem, fan-out was due to",
+    "options": [
+        "more inputs are connected",
+        "more outputs are connected",
+        "one output connected to more input",
+        "one input connected to more output"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 37,
+    "q": "In a supervised learning algorithm, consider the representation X-> Y. Here, Y denotes",
+    "options": [
+        "Hypothesis space",
+        "Input vector",
+        "Feature vector",
+        "Class label"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 38,
+    "q": "In Advanced Encryption Standard, the _____ is also referred to as the state of the algorithm",
+    "options": [
+        "data path",
+        "pathway",
+        "route",
+        "trail"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 39,
+    "q": "In Advanced Encryption Standard, the finite field contains 256 elements and is denoted as",
+    "options": [
+        "GF(2^56)",
+        "GF(2^64)",
+        "GF(2^256)",
+        "GF(2^8)"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 40,
+    "q": "In AI, an environment is uncertain if it is",
+    "options": [
+        "Not fully observable and not deterministic",
+        "Not fully observable or not deterministic",
+        "Fully observable but not deterministic",
+        "Not fully observable but deterministic"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 41,
+    "q": "In AI, the agent that deals with the happy and unhappy states is called",
+    "options": [
+        "Simple reflex agent",
+        "Model based agent",
+        "Learning agent",
+        "Utility based agent"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 42,
+    "q": "In Booth's multiplication algorithm, if QnQn+1 is 10, what operation will you perform?",
+    "options": [
+        "Right shift AQQn+1",
+        "Subtract Multiplicand from A and Arithmetic Right shift AQQn+1",
+        "Add A and Multiplicand, and then Logical Right shift AQQn+1",
+        "Add A and Multiplicand, and then Arithmetic Right shift AQQn+1"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 43,
+    "q": "In Booth's multiplication algorithm, if QnQn+1 is 01, what operation will you perform?",
+    "options": [
+        "Right shift AQQn+1",
+        "Subtract Multiplicand from A and Arithmetic Right shift AQQn+1",
+        "Add A and Multiplicand, and then Logical Right shift AQQn+1",
+        "Add A and Multiplicand, and then Arithmetic Right shift AQQn+1"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 44,
+    "q": "In case a machine is capable of changing its course of action based on the external environment without any external help then the machine is called",
+    "options": [
+        "Intelligent",
+        "Mobile",
+        "Both A and B",
+        "Dynamic"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 45,
+    "q": "In choosing a development life-cycle model, one would consider the",
+    "options": [
+        "Development Group Expertise, Problem Characteristics, User Expectations",
+        "Languages, Development Schedule, Competition",
+        "System Context, User Population, Platforms",
+        "Organizational Structure, User Tasks, Performance Criteria"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 46,
+    "q": "In order to get better answers from the Lemmatizer function, what should it be parameterized with?",
+    "options": [
+        "Part of Speech",
+        "Concordance",
+        "Lexicon",
+        "Language Models"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 47,
+    "q": "In LISP, the function which evaluates object and assigns this value to the unevaluated sconst is",
+    "options": [
+        "constant sconst object",
+        "defconstant sconst object",
+        "eva sconst object",
+        "eva object sconst"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 48,
+    "q": "In Linear Regression, RMSE stands for",
+    "options": [
+        "Root Mean Square Error",
+        "Read Mean Squared Error",
+        "Root Mode Squared Error",
+        "Root Mean Sum Error"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 49,
+    "q": "In database context, A determines B refers to",
+    "options": [
+        "Knowing the value of the attribute A you cannot look up the value of the attribute B",
+        "You don't need to know the value of attribute A in order to look up the value of attribute B",
+        "Knowing the value of attribute B you can look up the value of attribute A",
+        "Knowing the value of attribute A you can look up the value of attribute B"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 50,
+    "q": "In divide and conquer, the time taken for merging the sub problems is",
+    "options": [
+        "O(N)",
+        "O(N log N)",
+        "O(N^2)",
+        "O(log N)"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 51,
+    "q": "In ensemble learning, which statement is true for weak learners used in ensemble learning?",
+    "options": [
+        "They have high bias, so they cannot learn complex learning problems",
+        "They don't usually overfit and have high bias, so cannot learn complex learning problems",
+        "They don't usually overfit or underfit",
+        "They usually overfit"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 52,
+    "q": "In ER diagram, an attribute that can have many values for a single entity is called",
+    "options": [
+        "Primary Attribute",
+        "Composite Attribute",
+        "Derived Attribute",
+        "Multivalued attribute"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 53,
+    "q": "In Galois field, the number of elements in the field is called the",
+    "options": [
+        "Cardinality",
+        "Cartesian",
+        "Union",
+        "Group"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 54,
+    "q": "In Graham Scan Algorithm, traversing points by increasing angle yields a simple closed path.",
+    "options": [
+        "True",
+        "False"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 55,
+    "q": "In how many stages does the MapReduce program execute?",
+    "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 56,
+    "q": "In the mathematical Equation of Linear Regression Y = β0 + β1X, β0, β1 refers to",
+    "options": [
+        "X-intercept, Slope",
+        "Slope, X-Intercept",
+        "Y-Intercept, Slope",
+        "Slope, Y-Intercept"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 57,
+    "q": "In partial order plan, relations between actions of the behaviour are",
+    "options": [
+        "Set prior to the actions",
+        "Not set until absolutely necessary",
+        "Either A or B can be true depending on situation",
+        "Neither A nor B is true"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 58,
+    "q": "In python programming regular expressions, \\s is used for",
+    "options": [
+        "Matches any whitespace character",
+        "Matches any non-whitespace character",
+        "Matches any alphanumeric character",
+        "Matches any non-alphanumeric character"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 59,
+    "q": "In R, what function is used to create a Logistic Regression classifier?",
+    "options": [
+        "lr",
+        "lm",
+        "glm",
+        "glr"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 60,
+    "q": "In R, which data structure is able to store different kinds of objects?",
+    "options": [
+        "Lists",
+        "Vector",
+        "Matrix",
+        "Data frame"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 61,
+    "q": "In R, which multiple linear regression equation can we input in the formula parameter?",
+    "options": [
+        "Salary~*",
+        "Salary =*",
+        "Salary ~.",
+        "Salary = Experience Age"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 62,
+    "q": "In regression, the equation that describes how the response variable y is related to the explanatory variable x is called",
+    "options": [
+        "the correlation model",
+        "the regression model",
+        "used to compute the correlation coefficient",
+        "does not correlate"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 63,
+    "q": "In relational algebra, Cross Product (Cartesian product) is a/an ___ operator.",
+    "options": [
+        "Binary",
+        "Unary",
+        "Ternary",
+        "Both Binary and Unary"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 64,
+    "q": "In simple linear regression, we use optimization to",
+    "options": [
+        "Determine if the explanatory variable should be included in the model or not.",
+        "Determine if a constant in the form of an intercept is needed or not.",
+        "Test the hypothesis that each coefficient in the linear model is statistically different from 0.",
+        "Establish the intercept and slope values in the linear fit based on some objective for fitting a line through the data."
+    ],
+    "answer": 3
+},
+{
+    "qNo": 65,
+    "q": "In the execution of instruction Add 32, the value stored in memory is",
+    "options": [
+        "The processor raises an error",
+        "location 32 is retrieved and one more operand is requested",
+        "The value 32 gets added with the value of the stack and pushes the result onto the stack top",
+        "The value 32 gets added to the value of the accumulator and the result is stored in the accumulator."
+    ],
+    "answer": 3
+},
+{
+    "qNo": 66,
+    "q": "Let a Relation R have attributes a1, a2, a3,... an and the candidate key is a1 a2 a3 then the possible number of super keys is",
+    "options": [
+        "2(n - 1)",
+        "2(n - 1 )+1",
+        "2(n - 3)",
+        "2^n - 3)+1"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 67,
+    "q": "In univariate graphical EDA, which plot is used to detect the non-normality, skewness and kurtosis?",
+    "options": [
+        "Quantile-normal plots",
+        "Box plots",
+        "Histogram",
+        "Stem-and-leaf plots"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 68,
+    "q": "In unsupervised learning, the dataset does not have",
+    "options": [
+        "Target attribute",
+        "Features",
+        "Samples",
+        "Predictor variables"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 69,
+    "q": "In which of the following learning the teacher returns reward and punishment to learner?",
+    "options": [
+        "Active learning",
+        "Reinforcement learning",
+        "Supervised learning",
+        "Unsupervised learning"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 70,
+    "q": "In a Hadoop MapReduce programming model, the number of maps is usually driven by the total size of",
+    "options": [
+        "Inputs",
+        "Output",
+        "Task",
+        "Memory"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 71,
+    "q": "The padding can be any amount that results in a total that is a multiple of the cipher's block length, up to a maximum of 255 bytes in",
+    "options": [
+        "Secure Sockets Layer SSL",
+        "Transport Layer Security TLS",
+        "Hypertext Transfer Protocol HTTP",
+        "Hypertext Transfer Protocol Secure HTTPS"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 72,
+    "q": "Is the following proof valid for the premises, P, P->Q, R->Q, R to get the result S?",
+    "options": [
+        "valid, you can derive anything in an inconsistent KB",
+        "not valid",
+        "valid but not interpretable",
+        "not valid because KB is inconsistent"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 73,
+    "q": "It is estimated that 50% of emails are spam emails. Some software has been applied to filter these spam emails before they reach your inbox. A certain brand of software claims that it can detect 99% of spam emails and the probability of a false positive (non-spam email detected as spam) is 5%. Now if an email is detected as spam, then what is the probability that it is in fact a non-spam email?",
+    "options": [
+        "5/104",
+        "5/99",
+        "10/45",
+        "25/104"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 74,
+    "q": "Kubernetes is",
+    "options": [
+        "Virtual machines",
+        "Container",
+        "Operating system",
+        "Micro services"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 75,
+    "q": "Landon is 80% sure he forgot this textbook either at the Union or in Monteith. He is 40% sure that the book is at the union, and 40% sure that it is in Monteith. Given that Landon already went to Monteith and noticed his textbook is not there, what is the probability that it is at the Union?",
+    "options": [
+        "1/4",
+        "2/3",
+        "1/3",
+        "3/4"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 76,
+    "q": "Linear Regression is the supervised machine learning model in which the model finds the best fit between the independent and dependent variable.",
+    "options": [
+        "Linear line",
+        "Nonlinear line",
+        "Curved line",
+        "Region"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 77,
+    "q": "Let fn = n^2 and gn = 2n^4. Assume that we write fn = O(gn) using the standard definition of big-oh notation. Then the value of n0 is",
+    "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 78,
+    "q": "Let fn and gn be asymptotically non-negative functions. The value of max(fn, gn) is",
+    "options": [
+        "fn + gn",
+        "fn * gn",
+        "fn",
+        "gn"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 79,
+    "q": "Let G be a graph with n vertices and m edges. What is the tightest upper bound on the running time on DFS of G? Assume that the graph is represented using adjacency matrix.",
+    "options": [
+        "O(n^2)",
+        "O(n)",
+        "O(mn)",
+        "O(m*n)"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 80,
+    "q": "Let L = {Epsilon}, i.e., L consist the empty string only. Then L ?",
+    "options": [
+        "L",
+        "L Epsilon",
+        "cannot be defined",
+        "none of them"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 81,
+    "q": "81 and 82 are same question: Let L = {ab, aa, baa}. Which of the following strings are in L?",
+    "options": [
+        "iabaabaaabaa",
+        "iiaaaabaaaa",
+        "iiibaaaaabaaaab",
+        "ivbaaaaabaa"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 82,
+    "q": "Strings that are in L4 (all possible strings concatenated four times from L):",
+    "options": [
+        "ii",
+        "ii and iii",
+        "ii and iv",
+        "i, ii and iii"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 83,
+    "q": "Let R = {A, B, C, D, E, F} be a relation with dependencies CF, EA, ECD, AB. Which of these is a key of R?",
+    "options": [
+        "AB",
+        "EC",
+        "AD",
+        "E"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 84,
+    "q": "If R = {A, B, C, D, E, P, G} with dependencies AB->CD, DE->P, C->E, P->C and B->G, then R is in:",
+    "options": [
+        "BCNF",
+        "3NF but not BCNF",
+        "2NF but not 3NF",
+        "Not in 2NF"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 85,
+    "q": "Using u=1101, v=0001, then uv=11010001 and vu=00011101. What is the identity element for the string?",
+    "options": [
+        "u^-1",
+        "v^-1",
+        "u^-1 v^-1",
+        "E"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 86,
+    "q": "Which of the following is true about asymptotic functions fn and gn?",
+    "options": [
+        "Only fn=O(gn) implies gn=Ofn",
+        "Only fn > gn",
+        "Both fn=O(gn) and fn > gn",
+        "Neither fn=O(gn) nor fn > gn"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 87,
+    "q": "Why are linked lists superior to arrays?",
+    "options": [
+        "Size of linked list need not be specified at compile-time",
+        "Linked lists do not need contiguous memory locations",
+        "Both reasons",
+        "None of these"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 88,
+    "q": "Logistic regression is used to",
+    "options": [
+        "Predict a dichotomous variable from continuous or dichotomous variables",
+        "Predict a continuous variable from dichotomous variables",
+        "Predict any categorical variable from several other categorical variables",
+        "Predict a continuous variable from dichotomous or continuous variables"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 89,
+    "q": "Match these: 1. Requirement Elicitation, 2. Design, 3. Implementation, 4. Maintenance with a. Module Development and integration, b. Analysis, c. Structure and behavioral, d. Performance tuning.",
+    "options": [
+        "1-c, 2-a, 3-d, 4-b",
+        "1-c, 2-a, 3-b, 4-d",
+        "1-a, 2-c, 3-d, 4-b",
+        "1-b, 2-c, 3-a, 4-d"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 90,
+    "q": "Match the following: A. Myhill-Nerode Theorem, B. Arden's Theorem, C. Register allocation, D. Operator precedence with 1. Graph coloring, 2. Language L is regular or not, 3. Expression evaluation, 4. Regular expression.",
+    "options": [
+        "A-2, B-3, C-1, D-4",
+        "A-2, B-1, C-4, D-3",
+        "A-2, B-4, C-1, D-3",
+        "A-2, B-3, C-4, D-1"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 91,
+    "q": "Matplotlib is a plotting library for?",
+    "options": [
+        "1D",
+        "2D",
+        "3D",
+        "4D"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 92,
+    "q": "Is max-flow unique for the given graph?",
+    "options": [
+        "Yes",
+        "No",
+        "Maybe",
+        "None of these"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 93,
+    "q": "MQTT protocol works on the principle of",
+    "options": [
+        "Request and Response",
+        "Publish and Subscribe",
+        "Push and Pull",
+        "Send and Receive"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 94,
+    "q": "A multiplayer video game is an example of an AI environment that is",
+    "options": [
+        "Discrete",
+        "Continuous",
+        "Static",
+        "Single agent"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 95,
+    "q": "Which cannot be added as a new sort in structural language?",
+    "options": [
+        "Loop",
+        "Function",
+        "Variable",
+        "Constant"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 96,
+    "q": "In the Spiral model of software development, the primary determinant in selecting activities in each iteration is",
+    "options": [
+        "Iteration size",
+        "Cost",
+        "Adopted process such as Rational Unified Process or Extreme Programming",
+        "Risk"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 97,
+    "q": "The face recognition system is based on which approach?",
+    "options": [
+        "Weak AI Approach",
+        "Cognitive AI Approach",
+        "Strong AI Approach",
+        "Applied AI Approach"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 98,
+    "q": "One of the most attractive applications of public-key algorithms is the establishment of a secure session key for a private-key algorithm such as",
+    "options": [
+        "98 and 99 are continued questions",
+        "98 and 99 are continued questions",
+        "98 and 99 are continued questions",
+        "98 and 99 are continued questions"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 99,
+    "q": "In an RSA protocol, who determines the shared secret key?",
+    "options": [
+        "Bob",
+        "Alice",
+        "Both",
+        "Third party"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 100,
+    "q": "Optimized version of subset sum is classified as",
+    "options": [
+        "NP",
+        "P",
+        "NPC",
+        "NP-Hard"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 101,
+    "q": "Out of the following which is not a CISC machine?",
+    "options": [
+        "IBM 370/168",
+        "VAX 11/780",
+        "Intel 80486",
+        "Motorola A567"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 102,
+    "q": "Pandas is an open-source Library for which language?",
+    "options": [
+        "Ruby",
+        "Javascript",
+        "Java",
+        "Python"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 103,
+    "q": "Parse tree construction was a part of which NPC problem?",
+    "options": [
+        "Circuit Satisfiability",
+        "3 CNF SAT",
+        "Subset sum",
+        "All of these"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 104,
+    "q": "Path existence identification is a(n) __________ problem.",
+    "options": [
+        "Optimization",
+        "Decision",
+        "Hard",
+        "All of these"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 105,
+    "q": "Pipelining strategy is called implement of",
+    "options": [
+        "instruction execution",
+        "instruction pre fetch",
+        "instruction decoding",
+        "instruction manipulation"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 106,
+    "q": "Point out the correct statement about hybrid cloud",
+    "options": [
+        "Two private cloud",
+        "Two public cloud",
+        "At least one private cloud and one public cloud",
+        "Many clouds from two or more different cloud providers"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 107,
+    "q": "Predict the output of the following R code: fa <- factor(c(\"green\", \"green\", \"yellow\", \"red\", \"red\", \"red\", \"green\")); print(nlevels(fa))",
+    "options": [
+        "4",
+        "5",
+        "3",
+        "Levels green red yellow"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 108,
+    "q": "Predict the output of the following R code: weight <- 63.5; print(class(weight))",
+    "options": [
+        "63.5",
+        "63.5 integer",
+        "numeric",
+        "63.5 numeric"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 109,
+    "q": "Pretty Good Privacy (PGP) encryption makes use of how many types of keys?",
+    "options": [
+        "Two",
+        "Three",
+        "Four",
+        "Five"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 110,
+    "q": "Private clouds are",
+    "options": [
+        "Cloud services over the internet",
+        "Dedicated service over public cloud",
+        "Service for unique dedicated task",
+        "Distributed systems for a consumer"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 111,
+    "q": "Procedural Domain Knowledge in a rule-based system is classified in the form of",
+    "options": [
+        "Control Rules",
+        "Production Rules",
+        "Meta Rules",
+        "Chain Rules"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 112,
+    "q": "Queues serve a major role in",
+    "options": [
+        "Simulation of limited resources allocation",
+        "Simulation of recursion",
+        "Simulation of arbitrary linked list",
+        "Expression evaluation"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 113,
+    "q": "Quick sort uses which of the following method to implement sorting?",
+    "options": [
+        "Merging",
+        "Partitioning",
+        "Selection",
+        "Exchanging"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 114,
+    "q": "Quicksort uses which approach to algorithm design?",
+    "options": [
+        "Divide and conquer",
+        "Greedy",
+        "Brute force",
+        "Dynamic programming"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 115,
+    "q": "R files have an extension",
+    "options": [
+        ".R",
+        ".RP",
+        ".RL",
+        ".S"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 116,
+    "q": "R is an interpreted language so it can access through",
+    "options": [
+        "Command line interpreter",
+        "Disk operating system",
+        "Operating system",
+        "User interface operating system"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 117,
+    "q": "R is a",
+    "options": [
+        "GPL",
+        "Open source",
+        "Closed source",
+        "Definite source"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 118,
+    "q": "Regarding user-level threads and kernel-supported threads, consider the following remarks: 1. User-level threads are transparent to the kernel 2. Context switch is faster with kernel-supported threads 3. Kernel-supported threads can be scheduled independently 4. For user-level threads, a system call can block the entire process",
+    "options": [
+        "2, 3, 4",
+        "1, 2, 3",
+        "1, 3, 4",
+        "2&4"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 119,
+    "q": "Relation R has eight attributes ABCDEFGH. Fields of R contain only atomic values. The functional dependencies set F is F = {CH -> G, A -> BC, B -> CFH, E -> A, F -> EG}. How many candidate keys does the relation R have?",
+    "options": [
+        "2",
+        "4",
+        "8",
+        "No Limit"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 120,
+    "q": "Relation R with an associated set of functional dependencies, F, is decomposed into BCNF. The redundancy based on functional dependencies in the resulting set relations is",
+    "options": [
+        "No redundancy",
+        "Redundancy with prime attribute",
+        "Proportional to the size of F",
+        "Redundancy with candidate key"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 121,
+    "q": "Representation of data structures in memory is known as",
+    "options": [
+        "Recursive structure",
+        "Abstract data type",
+        "Storage Structure",
+        "File structure"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 122,
+    "q": "Root Mean Squared error give difference between_________.",
+    "options": [
+        "original value and wrong value",
+        "predicted value and actual value",
+        "True value and false value",
+        "True positive and False positive"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 123,
+    "q": "RTN stands for ___________",
+    "options": [
+        "Register Transfer Notation",
+        "Register Transmission Notation",
+        "Regular Transmission Notation",
+        "Regular Transfer Notation"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 124,
+    "q": "Running time of Jarvis march is",
+    "options": [
+        "O(N)",
+        "O(N log N)",
+        "O(N2)",
+        "O(log N)"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 125,
+    "q": "SaaS does not necessarily mean that the software is?",
+    "options": [
+        "dynamic",
+        "static",
+        "sololithic",
+        "diolithic"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 126,
+    "q": "SaaS supports multiple users and provides a shared data model through _________ model",
+    "options": [
+        "single-tenancy",
+        "multi-tenancy",
+        "multiple-instance",
+        "single-instance"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 127,
+    "q": "Scheduling is",
+    "options": [
+        "a) the same regardless of the purpose of the system",
+        "quite simple to implement, even on large mainframes",
+        "a) unrelated to performance considerations",
+        "a) allowing job to use the processor"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 128,
+    "q": "Secure Hash Algorithm (SHA-1) is based on a ___________ construction",
+    "options": [
+        "Feistel",
+        "Merkle-Damgård",
+        "Rijndael",
+        "Norman"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 129,
+    "q": "Secure Hash Algorithm (SHA-1) produces a 160-bit output of a message with a maximum length of ________ bit.",
+    "options": [
+        "2^64",
+        "1",
+        "64",
+        "160"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 130,
+    "q": "Secure Sockets Layer (SSL) is designed to make use of __________________ to provide a reliable end-to-end secure service",
+    "options": [
+        "Transmission Control Protocol (TCP)",
+        "User Datagram Protocol (UDP)",
+        "Network Control Protocol",
+        "Transmission Protocol"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 131,
+    "q": "Secure/Multipurpose Internet Mail Extension (S/MIME) relies on a ______ for key exchange.",
+    "options": [
+        "hierarchically valid certificate",
+        "user",
+        "sender",
+        "receiver"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 132,
+    "q": "Select the code to return the output in R \"logical\"",
+    "options": [
+        "x <- F class(x)",
+        "x <- -10L class(x)",
+        "x <- \"5.35\" class(x)",
+        "x <- 3+4i class(x)"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 133,
+    "q": "Select the suitable code that returns the output [1] 16",
+    "options": [
+        "x <- 3 y <- 2 x ^ y",
+        "x <- 4 y <- 1 x * y",
+        "x <- 4 y <- 2 x ^ y",
+        "x <- 4 y <- 1 x * y + x + y + x + y"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 134,
+    "q": "Software maintenance takes inputs from:",
+    "options": [
+        "SRS",
+        "Customer feedback reports",
+        "SDD",
+        "Coding standards"
+    ],
+    "answer": 1
+},
+{
+    "qNo": 135,
+    "q": "Software risk always involves two characteristics. What are those characteristics?",
+    "options": [
+        "Project Deadline and Budget",
+        "Certainty and Profit",
+        "Staff size and Budget",
+        "Uncertainty and Loss"
+    ],
+    "answer": 3
+},
+{
+    "qNo": 136,
+    "q": "Spam Classification is an example for",
+    "options": [
+        "Naive Bayes",
+        "Probabilistic condition",
+        "Random Forest",
+        "Decision Tree"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 137,
+    "q": "Stack A has the entries a, b, c (with a on top). Stack B is empty. An entry popped out of stack A can be printed immediately or pushed to stack B. An entry popped out of the stack B can be only be printed. In this arrangement, which of the following permutations of a, b, c is not possible?",
+    "options": [
+        "b, a, c",
+        "b, c, a",
+        "c, a, b",
+        "a, b, c"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 138,
+    "q": "State true or False. In python programming, S1: A set is an unordered collection of elements S2: Sets allowed to add duplicate elements",
+    "options": [
+        "S1 is true and S2 is false",
+        "S2 is true and S1 is false",
+        "S1 and S2 are true statements",
+        "S1 and S2 are false statements"
+    ],
+    "answer": 0
+},
+{
+    "qNo": 139,
+    "q": "Statistically, the maximum percentage of errors belong to following phase of software development life cycle.",
+    "options": [
+        "Coding",
+        "Design",
+        "Specification",
+        "Installation and maintenance"
+    ],
+    "answer": 2
+},
+{
+    "qNo": 140,
+    "q": "Stemming Algorithms like PorterStemmer and Lancaster get rid of_______",
+    "options": [
+        "Suffix",
+        "Prefix",
+        "Infix",
+        "Circumfix"
+    ],
+    "answer": 0
+},
+  {
+    "qNo": 141,
+    "q": "Suppose 36% of families own a dog, 30% of families own a cat, and 22% of the families that have a dog also have a cat. A family is chosen at random and found to have a cat. What is the probability they also own a dog?",
+    "options": [
+      "26.4%",
+      "28.2%",
+      "24.32%",
+      "22.25%"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 142,
+    "q": "Suppose that there are two entity sets, R1 and R2 with attributes A, B, C and P, Q, R respectively. Here, A is the key for R1 and Q is the key for R2. If there exists a many-to-many relationship R3 from R1 to R2 with an attribute; what would be the schema for R3 after converting the ER diagram into schemas?",
+    "options": [
+      "R3(A, B, C, P, Q, R, N)",
+      "R3(A, Q, N)",
+      "R3(A, Q)",
+      "R3(A, B, C, Q, N)"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 143,
+    "q": "Suppose we would like to perform clustering on spatial data such as the geometrical locations of houses. We wish to produce clusters of many different sizes and shapes. Which of the following methods is the most appropriate?",
+    "options": [
+      "Decision Trees",
+      "Density-based clustering",
+      "Model-based clustering",
+      "K-means clustering"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 144,
+    "q": "Suppose, you applied a Logistic Regression model on a given data and got a training accuracy X and testing accuracy Y. Now, you want to add a few new features in the same data. Select the option(s) which is/are correct in such a case.",
+    "options": [
+      "Testing accuracy increases",
+      "Training accuracy increases or remains the same",
+      "Testing accuracy decreases",
+      "Testing accuracy increases or remains the same"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 145,
+    "q": "Targeted marketing, Recommended Systems, and Customer Segmentation are applications in ________.",
+    "options": [
+      "Unsupervised Learning: Clustering",
+      "Supervised Learning: Classification",
+      "Reinforcement Learning",
+      "Unsupervised Learning: Regression"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 146,
+    "q": "The _______________ is useful when the data consists largely of octets that correspond to printable ASCII characters.",
+    "options": [
+      "normal encoding",
+      "normal encryption",
+      "quoted-printable transfer encoding",
+      "base64 transfer encoding"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 147,
+    "q": "The addition operation in Elliptic Curve Cryptography is the counterpart of modular multiplication in RSA, and multiple addition is the counterpart of ____________________",
+    "options": [
+      "modular exponentiation",
+      "modulation",
+      "exponentiation",
+      "multiplication"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 148,
+    "q": "The addressing mode executes the instruction within the CPU without using any other operands.",
+    "options": [
+      "Direct",
+      "Immediate",
+      "Implied",
+      "Register"
+    ],
+    "answer": 3
+  },
+  {
+    "qNo": 149,
+    "q": "The addressing mode which is most suitable for changing the normal sequence of execution is-----",
+    "options": [
+      "Indirect",
+      "Immediate",
+      "Relative",
+      "Indexed"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 150,
+    "q": "The addressing mode which uses the PC instead of general purpose register is---",
+    "options": [
+      "Direct",
+      "Relative",
+      "Indexed with offset",
+      "Indirect"
+    ],
+    "answer": 1
+  },
+  {
+  "qNo": 151,
+  "q": "The essential content(s) in each entry of a page table is / are",
+  "options": [
+    "Virtual page number",
+    "Page frame number",
+    "Both virtual page number and page frame number",
+    "Access right information"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 152,
+  "q": "The following code snippet is to be tested for statement coverage: begin if (a==b) (S1; exit ;) else if (c==d) (S2 ; ) else (S3; exit ; ) S4; end The test cases T1, T2, T3 and T4 given below are expressed in terms of properties satisfied by values of variables declared as a, b, c and d. The exact values are not given. T1: a, b, c and d are all equal T2: a, b, c and d are all distinct T3: a = b and c! =d T4: a!= b and c=d Which of the test suites given below ensures the coverage of statements S1, S2, S3 and S4?",
+  "options": [
+    "T1, T2, T3",
+    "T2, T4",
+    "T3, T4",
+    "T1, T2, T4"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 153,
+  "q": "The following figure represents access graphs of two modules M1 and M2. The filled circles represent methods and the unfilled circles represent attributes. If method m is moved to module M2 keeping the attributes where they are, what can we say about the average cohesion and coupling between modules in the system of two modules?",
+  "options": [
+    "There is no change",
+    "Average cohesion goes up but coupling is reduced",
+    "Average cohesion goes down and coupling is reduced",
+    "Average cohesion and coupling increase"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 154,
+  "q": "The following is a solution to the Dining Philosophers Problem that avoids deadlock:",
+  "options": [
+    "Ensure that all philosophers pick up the left fork and the right fork",
+    "Ensure that all philosophers pick up the left fork before the right fork",
+    "Ensure that all philosophers pick up the right fork before the left fork",
+    "Ensure that one particular philosopher picks up the left fork before the right fork, and that all other philosophers pick up the right fork before the left fork"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 155,
+  "q": "The greatest common divisor of 7469 and 2464 is",
+  "options": [
+    "77",
+    "1",
+    "0",
+    "22"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 156,
+  "q": "The insertion of bits into gaps in a data stream to frustrate traffic analysis attempts is referred to as ___________________.",
+  "options": [
+    "Traffic Padding",
+    "Digital Signature",
+    "Notarization",
+    "Authentication Exchange"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 157,
+  "q": "The instruction Add #28,R3 does---",
+  "options": [
+    "Add 28 with the value of R3 and store the result in R3.",
+    "Add 28 with the address stored in R3 and store the result in R3",
+    "Add the value of R3 with the value of memory location 28",
+    "Add the value 28 with the value of a memory location that is stored in R3."
+  ],
+  "answer": 0
+},
+{
+  "qNo": 158,
+  "q": "The k-means algorithm is a",
+  "options": [
+    "Supervised learning algorithm",
+    "Unsupervised learning algorithm",
+    "Semi-supervised learning algorithm",
+    "Weakly supervised learning algorithm"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 159,
+  "q": "The modification of software to match changes in environment falls under which category of software maintenance?",
+  "options": [
+    "Perfective",
+    "Adaptive",
+    "Corrective",
+    "Preventive"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 160,
+  "q": "The operands of zero address instructions are stored in,",
+  "options": [
+    "Accumulator",
+    "Cache Memory location",
+    "Stack",
+    "CPU registers"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 161,
+  "q": "The primary tool used in structured design is a:",
+  "options": [
+    "Data-flow diagram",
+    "Structure chart",
+    "Module",
+    "Program flowchart"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 162,
+  "q": "The ___ represents facts and rules.",
+  "options": [
+    "Knowledge base",
+    "Inference engine",
+    "Operating system",
+    "None of these"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 163,
+  "q": "The ________ project builds on top of pandas and matplotlib to provide easy plotting of data.",
+  "options": [
+    "yhat",
+    "Seaborn",
+    "Vincent",
+    "Pychart"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 164,
+  "q": "The action of the Simple reflex agent completely depends upon ______.",
+  "options": [
+    "Perception history",
+    "Current perception",
+    "Learning theory",
+    "Utility functions"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 165,
+  "q": "The address field of a linked list",
+  "options": [
+    "contains address of next node",
+    "may contain null character",
+    "contains address of next pointer",
+    "both (A) and (B)"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 166,
+  "q": "The adjective “first-order” distinguishes first-order logic from ___________ in which there are predicates having predicates or functions as arguments, or in which one or both of predicate quantifiers or function quantifiers are permitted.",
+  "options": [
+    "Representational Verification",
+    "Representational Adequacy",
+    "Higher Order Logic",
+    "Inferential Efficiency"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 167,
+  "q": "The Algorithm in which every operation is uniquely defined is called _______",
+  "options": [
+    "Deterministic",
+    "Non-Deterministic",
+    "Approximation",
+    "Backtracking"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 168,
+  "q": "The algorithm most sensitive to outliers is",
+  "options": [
+    "K-means clustering algorithm",
+    "K-medians clustering algorithm",
+    "K-modes clustering algorithm",
+    "K-medoids clustering algorithm"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 169,
+  "q": "The algorithm provides a foundation for important algorithms like bagged decision trees, random forests, and boosted decision trees is",
+  "options": [
+    "Classification trees",
+    "Regression trees",
+    "Recursive trees",
+    "Classification tree and Regression trees"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 170,
+  "q": "The assurance that data received are exactly as sent by an authorized entity (i.e., contain no modification, insertion, deletion, or replay) is known as _____________.",
+  "options": [
+    "Data Theft",
+    "Data Mugging",
+    "Data Reception",
+    "Data Integrity"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 171,
+  "q": "The attribute that can be divided into other attribute is called",
+  "options": [
+    "simple attribute",
+    "composite attribute",
+    "multi-valued attribute",
+    "derived attribute"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 172,
+  "q": "The average number of steps taken to execute the set of instructions can be made to be less than one by following",
+  "options": [
+    "ISA",
+    "pipelining",
+    "super-scaling",
+    "sequential"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 173,
+  "q": "The average positive difference between computed and desired outcome values is _____.",
+  "options": [
+    "Root mean squared error",
+    "Mean squared error",
+    "Mean absolute error",
+    "Mean positive error"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 174,
+  "q": "The basic limitation of FSM is that",
+  "options": [
+    "it sometimes fails to recognize grammars that are regular",
+    "it sometimes recognizes grammars that are not regular",
+    "it cannot remember arbitrary large amounts of information",
+    "all of the comments are true"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 175,
+  "q": "The bit used to indicate whether the block was recently used or not is _______",
+  "options": [
+    "Reference bit",
+    "Dirty bit",
+    "Control bit",
+    "Idle bit"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 176,
+  "q": "The CFG are closed for (i) Intersection (ii) Union (iii) Concatenation (iv) Star operation",
+  "options": [
+    "(i) and (iv)",
+    "(i) and (iii)",
+    "(ii) and (iv)",
+    "(ii), (iii) and (iv)"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 177,
+  "q": "The concept of pipelining is most effective in improving performance if the tasks being performed in different stages",
+  "options": [
+    "require different amount of time",
+    "require about the same amount of time",
+    "require different amount of time with time difference between any two tasks being small",
+    "require different amount with time difference between any two tasks being different"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 178,
+  "q": "The condition flag Z is set to 1 to indicate _______",
+  "options": [
+    "The operation has resulted in an error",
+    "The operation requires an interrupt call",
+    "The result is zero",
+    "There is no empty register available"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 179,
+  "q": "The degree of belief without any other evidence is called as _____.",
+  "options": [
+    "Prior probability",
+    "Posterior probability",
+    "Conditional probability",
+    "Bayes rule"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 180,
+  "q": "The dplyr package can be installed from CRAN using __________.",
+  "options": [
+    "installall.packages('dplyr')",
+    "install.packages('dplyr')",
+    "installed.packages('dplyr')",
+    "installed.packages('dplyr.dplyr')"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 181,
+  "q": "The effectiveness of the cache memory is based on the property of ________",
+  "options": [
+    "Locality of reference",
+    "Memory localization",
+    "Memory size",
+    "Memory hierarchy"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 182,
+  "q": "The efficient data structure to insert/delete a number to/from a stored set of numbers is",
+  "options": [
+    "Queue",
+    "Linked list",
+    "Doubly linked list",
+    "Binary tree"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 183,
+  "q": "The encoded form of the multiplier, 11010 in Modified Booth’s algorithm is",
+  "options": [
+    "0 -1 +2",
+    "0 -1 -2",
+    "0 +1 -2",
+    "0 +1 +1"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 184,
+  "q": "The Euclidean distance between the two data points X (-4,4) and Y (8,8) is",
+  "options": [
+    "10.645, 12.650",
+    "12.645, 12.650",
+    "12.645, 10.650",
+    "11.645, 11.650"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 185,
+  "q": "The field that investigates the mechanics of human intelligence is ____.",
+  "options": [
+    "History",
+    "Cognitive science",
+    "Psychology",
+    "Machine Learning"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 186,
+  "q": "The first fit algorithm never uses more bins than the next fit algorithm",
+  "options": [
+    "True",
+    "False"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 187,
+  "q": "The first widely-used commercial form of Artificial Intelligence (AI) is being used in many popular products like microwave ovens, automobiles and plug in circuit boards for desktop PCs. It allows machines to handle vague information with a deftness that mimics human intuition. What is the name of this AI?",
+  "options": [
+    "Boolean Logic",
+    "Human Logic",
+    "Fuzzy Logic",
+    "Functional Logic"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 188,
+  "q": "The five items: A, B, C, D and E are pushed in a stack, one after other starting from A. The stack is popped four items and each element is inserted in a queue. The two elements are deleted from the queue and pushed back on the stack. Now one item is popped from the stack. The popped item is",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 189,
+  "q": "The following postfix expression with single digit operands is evaluated using stack. 8 2 3 ^ / 2 3 * + 5 1 * -. The top two elements of the stack after the first * is evaluated are",
+  "options": [
+    "1, 5",
+    "3, 2",
+    "6, 1",
+    "5, 7"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 190,
+  "q": "The function used to print column names of the dataframe 'df' is",
+  "options": [
+    "names()",
+    "names(df)",
+    "df.names()",
+    "names(“df”)"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 191,
+  "q": "The hashing technique that allows a hash file either to expand or to shrink dynamically is __________.",
+  "options": [
+    "Extendible hashing",
+    "Linear hashing",
+    "Non-linear hashing",
+    "External hashing"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 192,
+  "q": "The hashing technique which allocates fixed number of buckets is classified as",
+  "options": [
+    "Dynamic hashing",
+    "Static hashing",
+    "External hashing",
+    "Internal hashing"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 193,
+  "q": "The initial configuration of queue is a, b, c, d with a at the front. To get the configuration d, c, b, a how many deletions and additions required?",
+  "options": [
+    "3 deletions, 3 additions",
+    "2 deletions, 3 additions",
+    "3 deletions, 2 additions",
+    "1 deletion, 3 additions"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 194,
+  "q": "The language { w ∈ Σ*| w contains",
+  "options": [
+    "Many number of 0’s and 1’s",
+    "Equal number of 0’s and 1’s",
+    "At least two 0s, or exactly two 1s",
+    "At least two 0s and exactly two 1s"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 195,
+  "q": "The lexical analysis for a modern language such as Java needs the power of which one of the following machine models in a necessary and sufficient sense?",
+  "options": [
+    "Finite state automata",
+    "Deterministic pushdown automata",
+    "Non-deterministic pushdown automata",
+    "Turing machine"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 196,
+  "q": "The lower degree of cohesion is kind of",
+  "options": [
+    "Logical Cohesion",
+    "Coincidental Cohesion",
+    "Procedural Cohesion",
+    "Communicational Cohesion"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 197,
+  "q": "The lowest allowed value of variance is",
+  "options": [
+    "0",
+    "1",
+    "-1",
+    "-2"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 198,
+  "q": "The main aim of Artificial Intelligence is",
+  "options": [
+    "To solve real-world issues",
+    "To explain different sorts of intelligence",
+    "To solve artificial problems",
+    "To obtain information about scientific cause"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 199,
+  "q": "The Mean Squared Error is a measure of the average of the squares of the residuals.",
+  "options": [
+    "True",
+    "False",
+    "Both True and False",
+    "Neither"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 200,
+  "q": "The memory devices which are similar to EEPROM but differ in the cost effectiveness is ______",
+  "options": [
+    "CMOS",
+    "Memory sticks",
+    "Blue-ray devices",
+    "Flash memory"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 201,
+  "q": "The method of synchronising the processor with the I/O device in which the device sends a signal when it is ready is?",
+  "options": [
+    "Exceptions",
+    "Signal handling",
+    "Interrupts",
+    "DMA"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 202,
+  "q": "The method used to import the excel data into R environment is",
+  "options": [
+    "df = read(file.choose(), 1, header= T)",
+    "df = readfile(file.choose(), 1, header= T)",
+    "df = readdata(file.choose(), 1, header= T)",
+    "df = read.xlsx(file.choose(), 1, header= T)"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 203,
+  "q": "The metric used to find the dissimilarity between two clusters in hierarchical clustering are",
+  "options": [
+    "Single-link and Complete-link",
+    "Complete-link and Average-link",
+    "Single-link and Average-link",
+    "Single-link, Complete-link, and Average-link"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 204,
+  "q": "The minimum length for strings in the regular expression ( 10* + 001* )* is_________",
+  "options": [
+    "two",
+    "zero",
+    "one",
+    "infinite"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 205,
+  "q": "The minimum no. of variables/ features required to perform clustering is",
+  "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 206,
+  "q": "The next operation to be performed in non- restoring division algorithm if the sign bit of the dividend is 1 is",
+  "options": [
+    "Left shift and A-M",
+    "Right shift and A-M",
+    "Left shift and A+M",
+    "Right shift and A+M"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 207,
+  "q": "The number of attributes in relation is called as its",
+  "options": [
+    "Cardinality",
+    "Degree",
+    "Tuples",
+    "Entity"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 208,
+  "q": "The number of states in DFA is --------than the number of states in NFA for the same Language.",
+  "options": [
+    "Greater",
+    "Less",
+    "Greater equal",
+    "Equal"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 209,
+  "q": "The number successful accesses to memory stated as a fraction is called as _____",
+  "options": [
+    "Access rate",
+    "Success rate",
+    "Hit rate",
+    "Miss rate"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 210,
+  "q": "The outcome of the following set of commands is x = matrix(nrow=2, ncol=4, data=c(11,12,13,14,15,16,17,18)) y=8-2*x y[2,3]",
+  "options": [
+    "15",
+    "16",
+    "-24",
+    "-22"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 211,
+  "q": "The outcome of the R command c(3,4,5,6,7,8) ** c(1,2,3) - (c(1,2,3,4,5,6)^c(2,3,1)) ** 2 is",
+  "options": [
+    "[1] 1 0 119 -26 -201 500 without a warning message",
+    "[1] 1 0 119 -26 -201 500 with a warning message",
+    "[1] 2 -48 116 -250 -15576 476 without a warning message",
+    "[1] 2 -48 116 -250 -15576 476 with a warning message"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 212,
+  "q": "The plot with summary is in",
+  "options": [
+    "scatter plot",
+    "bar plot",
+    "histogram",
+    "boxplot"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 213,
+  "q": "The power set of fi is",
+  "options": [
+    "{ fi,{ fi}}",
+    "{ fi}",
+    "{ fi, fi}",
+    "None"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 214,
+  "q": "The process by which the brain incrementally orders actions needed to complete a specific task is referred as ______________",
+  "options": [
+    "Planning problem",
+    "Partial order planning",
+    "Total order planning",
+    "Both Planning problem & Partial order planning"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 215,
+  "q": "The process in which a file is partitioned into smaller parts and different parts are stored in different disks is",
+  "options": [
+    "RAID",
+    "Mirroring",
+    "Stripping",
+    "RAID classification"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 216,
+  "q": "The process of removing the unwanted branches from the tree is",
+  "options": [
+    "Overfitting",
+    "Underfitting",
+    "Pruning",
+    "Scaling"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 217,
+  "q": "The process to convert the data from one format to another and consolidate everything into one standardized format across all data is called",
+  "options": [
+    "Obtain Data",
+    "Scrub Data",
+    "Explore Data",
+    "Interpreting Data"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 218,
+  "q": "The process wherein the processor constantly checks the status flags is called as ___________",
+  "options": [
+    "Polling",
+    "Inspection",
+    "Reviewing",
+    "Echoing"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 219,
+  "q": "The quick design of a software that is visible to end users leads to _____.",
+  "options": [
+    "iterative model",
+    "prototype model",
+    "spiral model",
+    "waterfall model"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 220,
+  "q": "The reason for the implementation of the cache memory is ________",
+  "options": [
+    "To increase the internal memory of the system",
+    "The difference in speeds of operation of the processor and memory",
+    "To reduce the memory access time and cycle time",
+    "To increase the memory access time"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 221,
+  "q": "The recognizing capabilities of NDFSM and DFSM",
+  "options": [
+    "may be different",
+    "must be different",
+    "must be same",
+    "none of the above"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 222,
+  "q": "The recurrence relation for the recursive factorial algorithm is (Assume C is any integer constant)",
+  "options": [
+    "T(n) = T(n − 2) + C",
+    "T(n) = T(n - 1) + C",
+    "T(n) = T(n / 2) + C",
+    "T(n) = T(n / 2 − 1) + C"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 223,
+  "q": "The relationship between the number of beers consumed (x) and blood alcohol content (y) was studied in 16 male college students by using least squares regression. The following regression equation was obtained from this study: y= -0.0127 + 0.0180x The above equation implies that",
+  "options": [
+    "each beer consumed increases blood alcohol by 1.27%",
+    "on average it takes 1.8 beers to increase blood alcohol content by 1%",
+    "each beer consumed increases blood alcohol by an average of the amount of 1.8%",
+    "each beer consumed increases blood alcohol by exactly 0.018"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 224,
+  "q": "The representation of squares, circles, and triangles in a decision tree indicates the following nodes",
+  "options": [
+    "Chance, Decision, End",
+    "Decision, Probability, End",
+    "Decision, Chance, End",
+    "Probability, Decision, End"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 225,
+  "q": "The result of -8+5 using 1’s complement algorithm, A.",
+  "options": [
+    "11100",
+    "00011",
+    "10011",
+    "11101"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 226,
+  "q": "The selling price of a house depends on the following factors. For example, it depends on the number of bedrooms, kitchens, bathrooms, the year of the house was built, and the square footage of the lot. Given these factors, predicting the selling price of the house is",
+  "options": [
+    "Binary classification",
+    "Multilabel classification",
+    "Simple Linear Regression",
+    "Multiple Linear Regression"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 227,
+  "q": "The set of all strings over the alphabet {a,b} (including epsilon) is denoted by",
+  "options": [
+    "(a+b)*",
+    "(a+b)^+",
+    "a^+b^+",
+    "a*b*"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 228,
+  "q": "The situation wherein the data of operands are not available is called ______",
+  "options": [
+    "Data hazard",
+    "Stock",
+    "Deadlock",
+    "Structural hazard"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 229,
+  "q": "The spatial aspect of the locality of reference means ________",
+  "options": [
+    "That the recently executed instruction is executed again next",
+    "That the recently executed won’t be executed again",
+    "That the instruction executed will be executed at a later time",
+    "That the instruction in close proximity to the instruction executed will be executed in"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 230,
+  "q": "The structure of the database in a formal language acceptable by the DBMS is represented by ----------------------",
+  "options": [
+    "Database Schema",
+    "Conceptual Schema",
+    "Internal Schema",
+    "External Schema"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 231,
+  "q": "The task of creating an analytical sandbox involving Extraction, Transformation and Loading is part of _____",
+  "options": [
+    "Data Discovery",
+    "Data Preparation",
+    "Model Planning",
+    "Model Designing"
+  ],
+  "answer": 1
+}
+
+  
+];
+
+
+    const quizDiv = document.getElementById("quiz");
+
+    // Render questions
+    questions.forEach((qObj, index) => {
+      const qBox = document.createElement("div");
+      qBox.className = "question-box";
+
+      const qText = document.createElement("h3");
+      qText.innerText = `${index + 1}. ${qObj.q}`;
+      qBox.appendChild(qText);
+
+      const optionsDiv = document.createElement("div");
+      optionsDiv.className = "options";
+
+      qObj.options.forEach((opt, i) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `q${index}`;
+        input.value = i;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(opt));
+        optionsDiv.appendChild(label);
+      });
+
+      const resultDiv = document.createElement("div");
+      resultDiv.className = "result";
+      resultDiv.id = `result${index}`;
+
+      qBox.appendChild(optionsDiv);
+      qBox.appendChild(resultDiv);
+      quizDiv.appendChild(qBox);
+    });
+
+    // Check all answers at once
+    function checkAll() {
+      let correct = 0;
+      let wrong = 0;
+
+      questions.forEach((qObj, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const resultDiv = document.getElementById(`result${index}`);
+        if (!selected) {
+          resultDiv.innerHTML = "Not Attempted!";
+          resultDiv.className = "result wrong";
+          wrong++;
+          return;
+        }
+        if (parseInt(selected.value) === qObj.answer) {
+          resultDiv.innerHTML = "✅ Correct";
+          resultDiv.className = "result correct";
+          correct++;
+        } else {
+          resultDiv.innerHTML = "❌ Wrong (Correct Answer: " + qObj.options[qObj.answer] + ")";
+          resultDiv.className = "result wrong";
+          wrong++;
+        }
+      });
+
+      document.getElementById("summary").innerHTML = 
+        `You got ${correct} correct and ${wrong} wrong out of ${questions.length}`;
+    }
+  </script>
+</body>
+</html>
